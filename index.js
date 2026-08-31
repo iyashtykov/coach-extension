@@ -56,7 +56,12 @@ window.codioIDE.coachBot.register('analyseBtnId', 'Analyse history and what next
     return acc
   }, [])
   try {
-    await window.codioIDE.coachBot.ask({systemPrompt: 'analyse history and provide a hint what should user do next', messages: messagesToSend})
+    await window.codioIDE.coachBot.ask(
+        {
+            userPrompt: "Analyse history and what next",
+            systemPrompt: 'analyse history and provide a hint what should user do next', 
+            messages: messagesToSend
+        })
   } catch (e) {
     console.log('coach bot error on ask', e.message)
   }
