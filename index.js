@@ -55,6 +55,7 @@ window.codioIDE.coachBot.register('analyseBtnId', 'Analyse history and what next
     }
     return acc
   }, [])
+  messagesToSend.push({role: window.codioIDE.coachBot.MESSAGE_ROLES.USER, content: 'what to do next?'})
   try {
     await window.codioIDE.coachBot.ask(
         {
